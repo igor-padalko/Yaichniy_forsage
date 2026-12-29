@@ -33,12 +33,30 @@ class MainWindow(arcade.Window):
         self.box_layout.add(game_name)
 
         play_button = UIFlatButton(text="Играть",
-                                   font_size=40,
-                                   text_color=arcade.color.BLACK,
-                                   width=500,
-                                   align="center",
-                                   background_color=arcade.color.RED,
-                                   border_width=3
+                                   width=400,
+                                   style={
+                                       "normal": UIFlatButton.UIStyle(
+                                           font_size=30,
+                                           font_color=arcade.color.BLACK,
+                                           bg=arcade.color.RED,
+                                           border_width=3,
+                                           border=arcade.color.BLACK,
+                                       ),
+                                       "hover": UIFlatButton.UIStyle(
+                                           font_size=30,
+                                           font_color=arcade.color.BLACK,
+                                           bg=arcade.color.LIGHT_GRAY,
+                                           border_width=3,
+                                           border=arcade.color.BLACK,
+                                       ),
+                                       "press": UIFlatButton.UIStyle(
+                                           font_size=30,
+                                           font_color=arcade.color.WHITE,
+                                           bg=arcade.color.DARK_RED,
+                                           border_width=3,
+                                           border=arcade.color.BLACK,
+                                       ),
+                                   },
         )
         self.box_layout.add(play_button)
 
