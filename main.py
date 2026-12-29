@@ -1,4 +1,5 @@
 import arcade
+from arcade.gui import UIManager, UIFlatButton, UIBoxLayout, UIAnchorLayout, UILabel
 
 
 WIDTH = 1000
@@ -10,50 +11,43 @@ class MainWindow(arcade.Window):
         super().__init__(width, height, title, resizable=True)
         self.background_color = arcade.color.WHITE
 
+        self.manager = UIManager()
+        self.manager.enable()
+
+        self.anchor_layout = UIAnchorLayout()  # Центрирует виджеты
+        self.box_layout = UIBoxLayout(vertical=True, space_between=10)  # Вертикальный стек
+
+        # Добавим все виджеты в box, потом box в anchor
+        self.setup_widgets()  # Функция ниже
+
+        self.anchor_layout.add(self.box_layout)  # Box в anchor
+        self.manager.add(self.anchor_layout)  # Всё в manager
+
+    def setup_widgets(self):
+        game_name = UILabel(text="Яичный форсаж",
+                            font_size=40,
+                            text_color=arcade.color.BLACK,
+                            width=500,
+                            align="center"
+        )
+        self.box_layout.add(game_name)
+
+        play_button = UIFlatButton(text="Играть",
+                                   font_size=40,
+                                   text_color=arcade.color.BLACK,
+                                   width=500,
+                                   align="center",
+                                   background_color=arcade.color.RED,
+                                   border_width=3
+        )
+        self.box_layout.add(play_button)
+
     def setup(self):
         pass
 
     def on_draw(self):
         self.clear()
-
-        cx = self.width / 2
-        cy = self.height / 2
-
-        # Заголовок
-        arcade.draw_text(
-            "Яичный форсаж",
-            cx,
-            cy + 80,
-            arcade.color.BLACK,
-            font_size=40,
-            anchor_x="center",
-            anchor_y="center",
-        )
-
-        # Кнопка "Играть"
-        btn_w, btn_h = 220, 70
-        btn_y = cy - 40
-
-        # Считаем границы прямоугольника
-        left = cx - btn_w / 2
-        right = cx + btn_w / 2
-        bottom = btn_y - btn_h / 2
-        top = btn_y + btn_h / 2
-
-        arcade.draw_lrbt_rectangle_outline(
-            left, right, bottom, top,
-            arcade.color.BLACK,
-            border_width=3,
-        )
-        arcade.draw_text(
-            "Играть",
-            cx,
-            btn_y,
-            arcade.color.BLACK,
-            font_size=28,
-            anchor_x="center",
-            anchor_y="center",
-        )
+        self.manager.draw()
 
 
 def main():
