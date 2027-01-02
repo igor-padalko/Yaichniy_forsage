@@ -60,6 +60,38 @@ class MainWindow(arcade.Window):
         )
         self.box_layout.add(play_button)
 
+        quit_button = UIFlatButton(text="Выйти",
+                                   width=400,
+                                   style={
+                                       "normal": UIFlatButton.UIStyle(
+                                           font_size=30,
+                                           font_color=arcade.color.BLACK,
+                                           bg=arcade.color.RED,
+                                           border_width=3,
+                                           border=arcade.color.BLACK,
+                                       ),
+                                       "hover": UIFlatButton.UIStyle(
+                                           font_size=30,
+                                           font_color=arcade.color.BLACK,
+                                           bg=arcade.color.LIGHT_GRAY,
+                                           border_width=3,
+                                           border=arcade.color.BLACK,
+                                       ),
+                                       "press": UIFlatButton.UIStyle(
+                                           font_size=30,
+                                           font_color=arcade.color.WHITE,
+                                           bg=arcade.color.DARK_RED,
+                                           border_width=3,
+                                           border=arcade.color.BLACK,
+                                       ),
+                                   },
+                                   )
+        quit_button.on_click = self.quit_from_game
+        self.box_layout.add(quit_button)
+
+    def quit_from_game(self, event=None):
+        arcade.exit()
+
     def setup(self):
         pass
 
